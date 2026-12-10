@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it using the metadata below."
+type: software
+title: "AVT: Attack on Vision Transformer"
+abstract: >-
+  Course project code that evaluates the robustness of a small CIFAR-10
+  Vision Transformer against white-box L-inf attacks and proposes a cascaded
+  FGSM / BIM / PGD attack, evaluated on an undefended model and on an
+  input-resizing defence.
+authors:
+  - family-names: Karim
+    given-names: Nazmul
+    affiliation: "University of Central Florida"
+  - family-names: Khalid
+    given-names: Umar
+    affiliation: "University of Central Florida"
+license: MIT
+repository-code: "https://github.com/nazmul-karim170/AVT-Attack-On-Vision-Transformer"
+date-released: "2021-10-09"
+keywords:
+  - adversarial attacks
+  - vision transformer
+  - robustness
+  - FGSM
+  - PGD
+  - CIFAR-10
