@@ -1,0 +1,10 @@
+# Files written by main.py at run time
+cifar-10-batches-py/
+cifar-10-python.tar.gz
+Correct_images.npy
+Correct_labels.npy
+Adversarial_Images_*.csv
+Images/
+model/
+__pycache__/
+*.pyc

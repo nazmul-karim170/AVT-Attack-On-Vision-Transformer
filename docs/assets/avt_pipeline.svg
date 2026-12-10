@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="960" height="430" fill="#ffffff"/>
+  <text x="480" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">AVT: cascaded white-box attack on a CIFAR-10 Vision Transformer</text>
+
+  <!-- data + model -->
+  <rect x="20" y="60" width="150" height="70" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+  <text x="95" y="88" text-anchor="middle" fill="#0f172a" font-weight="bold">CIFAR-10 test set</text>
+  <text x="95" y="108" text-anchor="middle" fill="#334155">normalised to [-1, 1]</text>
+
+  <rect x="200" y="50" width="190" height="90" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="295" y="74" text-anchor="middle" fill="#0f172a" font-weight="bold">ViT classifier (mdl.pth)</text>
+  <text x="295" y="94" text-anchor="middle" fill="#334155">32x32 input, patch 2</text>
+  <text x="295" y="112" text-anchor="middle" fill="#334155">dim 80, depth 20, 20 heads</text>
+  <text x="295" y="130" text-anchor="middle" fill="#334155">(foolbox PyTorchModel)</text>
+
+  <rect x="420" y="60" width="170" height="70" rx="8" fill="#f1f5f9" stroke="#475569"/>
+  <text x="505" y="88" text-anchor="middle" fill="#0f172a" font-weight="bold">Keep first 100</text>
+  <text x="505" y="108" text-anchor="middle" fill="#334155">correctly classified images</text>
+
+  <line x1="170" y1="95" x2="198" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="390" y1="95" x2="418" y2="95" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- cascade -->
+  <rect x="20" y="175" width="920" height="105" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-dasharray="5 4"/>
+  <text x="34" y="197" fill="#9a3412" font-weight="bold">Attack cascade (L-inf, foolbox): each stage only attacks images that are still not fooled</text>
+  <g>
+    <rect x="40" y="212" width="190" height="52" rx="6" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="135" y="235" text-anchor="middle" fill="#0f172a" font-weight="bold">FGSM x 5</text>
+    <text x="135" y="253" text-anchor="middle" fill="#334155">one-step, repeated</text>
+    <rect x="280" y="212" width="190" height="52" rx="6" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="375" y="235" text-anchor="middle" fill="#0f172a" font-weight="bold">BIM x 1</text>
+    <text x="375" y="253" text-anchor="middle" fill="#334155">Linf basic iterative</text>
+    <rect x="520" y="212" width="400" height="52" rx="6" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="720" y="235" text-anchor="middle" fill="#0f172a" font-weight="bold">PGD x 6 (random start)</text>
+    <text x="720" y="253" text-anchor="middle" fill="#334155">steps 5 (step 1/255), then 5, 10, 15, 20, 30 (step 5/255)</text>
+    <line x1="230" y1="238" x2="278" y2="238" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+    <line x1="470" y1="238" x2="518" y2="238" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+  </g>
+  <line x1="505" y1="130" x2="505" y2="173" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- two threat settings -->
+  <rect x="60" y="315" width="380" height="95" rx="8" fill="#ecfdf5" stroke="#047857"/>
+  <text x="250" y="340" text-anchor="middle" fill="#0f172a" font-weight="bold">Undefended model (eps = 4/255)</text>
+  <text x="250" y="362" text-anchor="middle" fill="#334155">success: prediction on x_adv differs from label</text>
+  <text x="250" y="384" text-anchor="middle" fill="#334155">report: 98% attack success rate</text>
+
+  <rect x="520" y="315" width="400" height="95" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="720" y="340" text-anchor="middle" fill="#0f172a" font-weight="bold">Resize defence (eps = 10/255)</text>
+  <text x="720" y="362" text-anchor="middle" fill="#334155">x_adv bilinearly resized to 16x16 and re-classified;</text>
+  <text x="720" y="380" text-anchor="middle" fill="#334155">success: 16x16 and 32x32 predictions agree and are wrong</text>
+  <text x="720" y="400" text-anchor="middle" fill="#334155">report: 45% attack success rate</text>
+
+  <line x1="300" y1="280" x2="260" y2="313" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="660" y1="280" x2="700" y2="313" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+</svg>
